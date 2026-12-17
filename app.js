@@ -14,9 +14,9 @@
 
   const { site, labels, map: mapConfig, spots } = content;
 
-  // Free, zero-API-key monochrome vector & satellite styles
-  const OPENFREEMAP_POSITRON_STYLE =
-    "https://tiles.openfreemap.org/styles/positron";
+  // Free, zero-API-key full-color vector street & satellite styles
+  const OPENFREEMAP_STREET_STYLE =
+    "https://tiles.openfreemap.org/styles/liberty";
 
   const ESRI_SATELLITE_STYLE = {
     version: 8,
@@ -323,7 +323,7 @@
   function getActiveMapStyle() {
     return mapMode === "satellite"
       ? ESRI_SATELLITE_STYLE
-      : OPENFREEMAP_POSITRON_STYLE;
+      : OPENFREEMAP_STREET_STYLE;
   }
 
   function initMap() {
