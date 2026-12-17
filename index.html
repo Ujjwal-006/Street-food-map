@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Ujjwal — Nagpur Street-Food Map</title>
+
+    <!-- Editorial Typography: Instrument Serif + Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- MapLibre GL Map Styles (OpenFreeMap, no API key required) -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+      crossorigin=""
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Reading Progress Hairline -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Minimal Sticky Header -->
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a href="#top" class="brand-name" id="header-name">Ujjwal</a>
+        <div class="header-right">
+          <span class="header-tagline" id="header-tagline">Nagpur · Top 10</span>
+          <button
+            type="button"
+            class="header-action-btn"
+            id="fit-all-header-btn"
+            aria-label="Fit all 10 spots on map"
+          >
+            All 10
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Layout (Mobile Stacked / Desktop Split) -->
+    <main class="layout-shell">
+      <!-- Interactive Monochrome Map Pane -->
+      <aside class="map-pane" id="map-pane" aria-label="Interactive street-food map">
+        <div class="map-frame">
+          <div id="map" class="map-canvas" role="region" aria-label="Nagpur street food map"></div>
+
+          <!-- Offline / Tile Failure Fallback Notice -->
+          <div class="map-fallback-banner" id="map-fallback-banner" hidden>
+            <p id="map-fallback-text"></p>
+          </div>
+
+          <!-- Map Overlay Controls -->
+          <div class="map-controls">
+            <div class="map-active-readout" id="map-active-readout">
+              <span class="map-active-num" id="map-active-num">01</span>
+              <span class="map-active-name" id="map-active-name">Loading…</span>
+            </div>
+            <div class="map-control-buttons">
+              <button
+                type="button"
+                class="map-btn map-btn-secondary"
+                id="map-mode-btn"
+              >
+                Street
+              </button>
+              <button
+                type="button"
+                class="map-btn map-btn-desktop-fit"
+                id="fit-all-btn"
+              >
+                Fit all 10
+              </button>
+              <button
+                type="button"
+                class="map-btn map-btn-mobile-only"
+                id="toggle-map-btn"
+                aria-expanded="true"
+              >
+                Expand map
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Editorial Story & Top 10 Spots Column -->
+      <section class="feed-pane" aria-label="Top 10 street-food spots">
+        <!-- Hero Intro -->
+        <header class="hero reveal is-visible">
+          <p class="hero-eyebrow" id="hero-eyebrow">Curated by Ujjwal</p>
+          <h1 class="hero-title" id="hero-title">Nagpur Street Food</h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+          <div class="hero-meta">
+            <span id="hero-meta-left">10 Spots · Nagpur, IN</span>
+            <span class="hero-meta-dot" aria-hidden="true"></span>
+            <span id="hero-meta-right">Updated Guide</span>
+          </div>
+        </header>
+
+        <!-- Quick Index Jump Strip (01–10) -->
+        <nav class="spot-index-nav" id="spot-index-nav" aria-label="Jump to spot">
+          <!-- Populated dynamically by app.js -->
+        </nav>
+
+        <!-- Spots List -->
+        <ol class="spots-list" id="spots-list">
+          <!-- Populated dynamically by app.js from content.js -->
+        </ol>
+
+        <!-- Minimal Footer -->
+        <footer class="site-footer reveal">
+          <p class="footer-note" id="footer-note"></p>
+          <button type="button" class="back-to-top-btn" id="back-to-top-btn">
+            Top ↑
+          </button>
+        </footer>
+      </section>
+    </main>
+
+    <!-- MapLibre GL Map Script -->
+    <script
+      src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"
+      crossorigin=""
+    ></script>
+
+    <!-- Easy-to-edit copy & spot data -->
+    <script src="content.js"></script>
+
+    <!-- App rendering, map sync & scroll animations -->
+    <script src="app.js"></script>
+  </body>
+</html>
